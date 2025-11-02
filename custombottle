@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aquara - Custom Branded Water Bottles</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-white: #ffffff;
+            --primary-blue: #007bff;
+            --primary-aqua: #00d4ff;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--primary-white);
+        }
+
+        header {
+            background-color: var(--primary-white);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 5px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-dark);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-aqua);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-aqua));
+            color: var(--primary-white);
+            padding: 5rem 2rem;
+            text-align: center;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .btn {
+            background-color: var(--primary-white);
+            color: var(--primary-blue);
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-aqua);
+            color: var(--primary-white);
+        }
+
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about, .services, .portfolio, .why-choose {
+            text-align: center;
+        }
+
+        .about h2, .services h2, .portfolio h2, .why-choose h2, .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service {
+            background-color: var(--primary-white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .service:hover {
+            transform: translateY(-5px);
+        }
+
+        .service h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .why-choose-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .why-item {
+            text-align: center;
+        }
+
+        .why-item i {
+            font-size: 3rem;
+            color: var(--primary-aqua);
+            margin-bottom: 1rem;
+        }
+
+        .why-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-blue);
+        }
+
+        .contact {
+            background-color: #f8f9fa;
+            padding: 4rem 2rem;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--primary-blue);
+            color: var(--primary-white);
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .contact-form button:hover {
+            background-color: var(--primary-aqua);
+        }
+
+        footer {
+            background-color: var(--text-dark);
+            color: var(--primary-white);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        footer a {
+            color: var(--primary-aqua);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .hamburger {
+                display: flex;
+            }
+            nav ul {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-white);
+                flex-direction: column;
+                display: none;
+                padding: 1rem 0;
+                box-shadow: 0 2px 5px var(--shadow);
+            }
+            nav ul.active {
+                display: flex;
+            }
+            nav ul li {
+                margin: 0.5rem 0;
+                text-align: center;
+            }
+            .services-grid, .portfolio-grid, .why-choose-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Aquara</div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+            <ul id="nav-menu">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#why-choose">Why Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <img src="https://i.ibb.co/dsMhb6BZ/Chat-GPT-Image-Nov-2-2025-02-45-51-PM.png" alt="Aquara Branded Water Bottle">
+        <h1>Your Brand. Our Water.</h1>
+        <p>Elevate your business with premium, customized mineral water bottles from Aquara.</p>
+        <a href="#contact" class="btn">Get Your Custom Bottles</a>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About Aquara</h2>
+        <p>At Aquara, we specialize in creating high-quality, customized branded water bottles for restaurants, hotels, and special events. Our story began with a passion for purity and innovation, ensuring every bottle reflects your brand's essence while delivering refreshing, mineral-rich water. We use eco-friendly materials and state-of-the-art printing to make your branding stand out.</p>
+    </section>
+
+    <section id="services" class="services">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service">
+                <h3>Logo Printing</h3>
+                <p>High-resolution printing of your logo on durable, BPA-free bottles.</p>
+            </div>
+            <div class="service">
+                <h3>Label Designing</h3>
+                <p>Custom label design services to match your brand's identity.</p>
+            </div>
+            <div class="service">
+                <h3>Bulk Order Customization</h3>
+                <p>Scalable solutions for large orders with personalized branding.</p>
+            </div>
+            <div class="service">
+                <h3>Fast Delivery</h3>
+                <p>Reliable shipping to get your bottles to you on time.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+        <h2>Portfolio</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Restaurant with Aquara Branded Water Bottles">
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Hotel with Aquara Branded Water Bottles">
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Event with Aquara Branded Water Bottles">
+            </div>
+        </div>
+    </section>
+
+    <section id="why-choose" class="why-choose">
+        <h2>Why Choose Aquara</h2>
+        <div class="why-choose-grid">
+            <div class="why-item">
+                <i class="fas fa-leaf"></i>
+                <h3>Eco-Friendly</h3>
+                <p>Sustainable materials for a greener future.</p>
+            </div>
+            <div class="why-item">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Purity Guaranteed</h3>
+                <p>Premium mineral water sourced and bottled with care.</p>
+            </div>
+            <div class="why-item">
+                <i class="fas fa-palette"></i>
+                <h3>Premium Design</h3>
+                <p>Elegant branding that enhances your image.</p>
+            </div>
+            <div class="why-item">
+                <i class="fas fa-truck"></i>
+                <h3>Fast Delivery</h3>
+                <p>Quick turnaround on all orders.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Contact Aquara</h2>
+        <form class="contact-form" action="#" method="post">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <input type="text" name="business" placeholder="Business Name" required>
+            <textarea name="message" rows="5" placeholder="Your Message or Quote Request" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>Contact Info</h3>
+                <p>Phone: 7909014156</p>
+                <p>Email: anupamkumar162005@gmail.com</p>
+            </div>
+            <div>
+                <h3>Follow Us</h3>
+                <a href="#"><i class="fab fa-facebook"></i> Facebook</a><br>
+                <a href="#"><i class="fab fa-twitter"></i> Twitter</a><br>
+                <a href="https://www.instagram.com/anupp.__?igsh=MWc0MzYxbDNsN29oZA=="><i class="fab fa-instagram"></i> Instagram</a>
+            </div>
+        </div>
+        <p>&copy; 2023 Aquara. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('nav-menu');
+            menu.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
